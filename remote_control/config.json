@@ -1,0 +1,55 @@
+{
+  "gpio": {
+    "steering": 12,
+    "motor": 13
+  },
+  "steering": {
+    "frequency_hz": 50,
+    "range": 1000,
+    "min_pwm": 60,
+    "center_pwm": 71,
+    "max_pwm": 85
+  },
+  "motor": {
+    "frequency_hz": 200,
+    "range": 40000,
+    "neutral_pwm": 10000,
+    "forward_start_pwm": 11400,
+    "forward_max_pwm": 12800,
+    "reverse_start_pwm": 8800,
+    "reverse_limit_pwm": 7800
+  },
+  "control": {
+    "max_steer_deg": 35,
+    "steer_rate_deg_s": 70,
+    "steer_center_rate_deg_s": 140,
+    "motor_up_rate": 600,
+    "motor_down_rate": 600,
+    "motor_return_rate": 12000,
+    "loop_hz": 50,
+    "deadman_ms": 300
+  },
+  "network": {
+    "bind": "0.0.0.0",
+    "port": 5005,
+    "token": "change-me-token"
+  },
+  "video": {
+    "enabled": true,
+    "device": "/dev/video0",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "jpeg_quality": 55,
+    "bind": "0.0.0.0",
+    "port": 5006,
+    "auto_exposure": false,
+    "exposure": 200,
+    "exposure_min": 1,
+    "exposure_max": 5000,
+    "gain": 8,
+    "gain_min": 0,
+    "gain_max": 63,
+    "auto_white_balance": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "main_camera": {
+    "device": "/dev/video0",
+    "width": 640,
+    "height": 480,
+    "fps": 30.0,
+    "controls": {
+      "enabled": true,
+      "auto_exposure": 1,
+      "exposure_absolute": 150,
+      "gain": 8,
+      "brightness": -1,
+      "gamma": -1,
+      "sharpness": -1,
+      "white_balance_auto": -1,
+      "white_balance_temperature": -1,
+      "auto_regulate": true,
+      "target_luma": 100,
+      "luma_tolerance": 18,
+      "min_exposure": 1,
+      "max_exposure": 333,
+      "min_gain": 0,
+      "max_gain": 63,
+      "adjust_period_s": 0.8
+    }
+  },
+  "gimbal_camera": {
+    "device": "/dev/video2",
+    "width": 1280,
+    "height": 720,
+    "fps": 15.0,
+    "controls": {
+      "enabled": false,
+      "auto_regulate": false
+    }
+  }
+}

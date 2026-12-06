@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5G 智能车开源基座控制台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>5G 智能车开源基座控制台</h1>
+      <span id="status-badge" class="badge">待命</span>
+    </div>
+    <button id="btn-estop" class="btn-danger">紧急停车 [ESC]</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. 车端连接与运行控制</h2>
+      <div class="row">
+        <button id="btn-health">刷新车况</button>
+        <button id="btn-build">远端编译 + 单测</button>
+        <button id="btn-remote">启动纯遥控</button>
+        <button id="btn-probe">运行 PWM 探针</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <label>运行模式
+          <select id="runner-mode">
+            <option value="vision">vision（仅采集，不武装底盘）</option>
+            <option value="drive">drive（武装底盘，经安全护栏）</option>
+          </select>
+        </label>
+        <button id="btn-runner" class="btn-primary">启动 car_runner</button>
+      </div>
+      <pre id="health-out" class="mono-box">点击「刷新车况」查询车端状态（零后台轮询）</pre>
+    </section>
+
+    <section class="card">
+      <h2>2. 实时图传预览</h2>
+      <img id="video-feed" src="/api/video.mjpg" alt="实时画面" />
+    </section>
+
+    <section class="card">
+      <h2>3. 选手自定义扩展面板</h2>
+      <p class="hint">在 <code>webui/plugin_extensions.py</code> 中注册的动作会自动出现在此处：</p>
+      <div id="extensions-actions" class="row"></div>
+      <pre id="ext-out" class="mono-box">等待执行扩展动作...</pre>
+    </section>
+
+    <section class="card">
+      <h2>4. 实时日志流 (SSE)</h2>
+      <pre id="log-box" class="mono-box"></pre>
+    </section>
+
+    <section class="card full-width">
+      <h2>5. 基座配置（vehicle / camera / runtime + 自定义插件参数）</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <button id="btn-load-cfg">重新加载配置</button>
+        <button id="btn-save-cfg" class="btn-primary">校验并保存配置</button>
+        <span id="cfg-msg" class="hint"></span>
+      </div>
+      <textarea id="cfg-editor" rows="16" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

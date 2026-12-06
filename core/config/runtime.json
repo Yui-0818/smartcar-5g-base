@@ -1,0 +1,30 @@
+{
+  "loop_hz": 30.0,
+  "arm_countdown_s": 3.0,
+  "initial_exposure_burst_s": 2.5,
+  "audio_script": "py/audio_speak.py",
+  "stream": {
+    "enabled": false,
+    "udp_port": 5005,
+    "tcp_port": 5006,
+    "token": "change-me-token",
+    "jpeg_quality": 80,
+    "deadman_ms": 500,
+    "pan_rate_pwm_s": 30.0,
+    "tilt_rate_pwm_s": 25.0
+  },
+  "logging": {
+    "directory": "./logs",
+    "save_frames": false,
+    "save_every_n_frames": 5,
+    "jpeg_quality": 85
+  },
+  "plugins": {
+    "perception": "noop",
+    "mission": "noop",
+    "controller": "noop",
+    "params": {
+      "example_gain": "1.0"
+    }
+  }
+}

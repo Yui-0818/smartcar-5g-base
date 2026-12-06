@@ -1,0 +1,14 @@
+# PC 端 Python 依赖清单（WebUI 控制台 / 遥控客户端 / 车端辅助工具）
+#
+# 推荐环境：Python 3.10+（建议使用 conda 或 venv 创建独立环境）
+# 安装命令（在仓库根目录执行）：
+#   pip install -r requirements.txt
+#
+# 备注：
+# - 遥控客户端 `remote_control/pc_client.py` 额外依赖 Python 标准库 `tkinter`。
+# - 车端（Raspberry Pi Debian 12）运行 `car_gateway/` 与 `remote_control/car_server.py` 使用系统 `python3`（需 `python3-opencv`、`python3-numpy`、`python3-pigpio` 等系统包）。
+# - C++17 基座工程 `core/` 需在树莓派（或 Linux）使用 CMake + g++ + OpenCV4 + pigpio + pthread 编译。
+
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0

@@ -1,0 +1,24 @@
+# 本地环境与敏感配置
+.env.car
+car_data/
+
+# C++ 构建产物与日志
+core/build/
+build/
+logs/
+*.log
+
+# WebUI 运行时缓存与备份
+webui/.backups/
+webui/.tmp/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
